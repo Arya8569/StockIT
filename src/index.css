@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #162B33;
+  background-color: #DCEEF3;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #DCEEF3;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8D4DE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #507382;
+}
+
+/* Clean, responsive print styles for Customer Invoice & Shelf Poster */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm 15mm;
+  }
+
+  /* Hide background elements, headers, modals overlays */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* 1. When printing Customer Invoice */
+  #printable-bill, #printable-bill * {
+    visibility: visible !important;
+  }
+
+  #printable-bill {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #162B33 !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Optimize font sizes and table spacing on paper / PDF */
+  #printable-bill h4 {
+    font-size: 22px !important;
+    margin-bottom: 2px !important;
+  }
+  #printable-bill table {
+    width: 100% !important;
+    font-size: 13px !important;
+  }
+  #printable-bill th, #printable-bill td {
+    padding: 8px 4px !important;
+  }
+  #printable-bill .text-3xl, #printable-bill .text-emerald-800 {
+    font-size: 24px !important;
+  }
+
+  /* 2. When printing Shelf Talker Poster */
+  #shelf-talker-card, #shelf-talker-card * {
+    visibility: visible !important;
+  }
+  #shelf-talker-card {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90% !important;
+    max-width: 580px !important;
+    border: 4px solid #213D48 !important;
+    background: #ffffff !important;
+    padding: 28px !important;
+    box-shadow: none !important;
+  }
+}
