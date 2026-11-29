@@ -190,7 +190,7 @@ export function App() {
       />
 
       {/* 2. Main Content Canvas */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto overflow-y-auto">
+      <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto overflow-y-auto w-full">
         {/* Toast Notification */}
         {notification && (
           <div className="fixed bottom-5 right-5 z-50 bg-[#213D48] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-white/20 animate-bounce max-w-md">
@@ -205,6 +205,7 @@ export function App() {
           onFileUpload={handleFileUpload}
           onOpenPromoStudio={() => setActiveTab('promo')}
           activePreset={activePreset}
+          activeTab={activeTab}
         />
 
         {/* Tab 1: Dashboard View */}
@@ -268,6 +269,9 @@ export function App() {
           <PromoStudio
             items={items}
             storeProfile={storeProfile}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            onSelectPromoItem={(item) => setActivePromoItem(item)}
           />
         )}
       </main>

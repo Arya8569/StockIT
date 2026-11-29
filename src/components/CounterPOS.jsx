@@ -348,7 +348,7 @@ export const CounterPOS = ({
         </section>
 
         {/* Right Panel: Live Customer Bill / Invoice Cart */}
-        <section aria-label="Customer Bill Checkout" className="lg:col-span-5 bg-white rounded-3xl border border-[#B8D4DE] p-5 shadow-sm space-y-4">
+        <section id="billing-cart-panel" aria-label="Customer Bill Checkout" className="lg:col-span-5 bg-white rounded-3xl border border-[#B8D4DE] p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#B8D4DE]/60">
             <div className="flex items-center gap-2">
               <ShoppingCart className="w-5 h-5 text-[#213D48]" />
@@ -540,6 +540,28 @@ export const CounterPOS = ({
           storeProfile={storeProfile}
           onClose={() => setCompletedInvoice(null)}
         />
+      )}
+
+      {/* Mobile Floating Cart Summary */}
+      {cart.length > 0 && (
+        <div className="lg:hidden fixed bottom-4 left-4 right-4 z-30 animate-fade-in">
+          <button
+            onClick={() => {
+              const el = document.getElementById('billing-cart-panel');
+              el?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="w-full bg-[#213D48] text-white py-3 px-5 rounded-2xl shadow-2xl flex items-center justify-between border border-white/20 text-xs font-bold"
+          >
+            <div className="flex items-center gap-2">
+              <ShoppingCart className="w-4 h-4 text-[#DCEEF3]" />
+              <span>{cart.reduce((n, it) => n + it.qty, 0)} Items</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-black text-emerald-300">₹{grandTotal.toFixed(2)}</span>
+              <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">View Cart &darr;</span>
+            </div>
+          </button>
+        </div>
       )}
     </div>
   );
