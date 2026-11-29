@@ -262,10 +262,11 @@ export const CounterPOS = ({
               </div>
             ) : (
               filteredProducts.map((p) => {
+                const threshold = Number(p.reorderLevel ?? p.reorder_level ?? p.threshold ?? 5);
                 const isOutOfStock = p.quantity <= 0;
-                const isNearExpiry = p.status === 'near-expiry';
-                const isOverstock = p.status === 'overstock';
-                const isStockoutRisk = p.status === 'stockout';
+                const isStockoutRisk = p.status === 'stockout' || p.quantity <= threshold || isOutOfStock;
+                const isNearExpiry = !isStockoutRisk && p.status === 'near-expiry';
+                const isOverstock = !isStockoutRisk && p.status === 'overstock';
 
                 return (
                   <div
@@ -278,6 +279,8 @@ export const CounterPOS = ({
                     className={`p-3.5 rounded-2xl border text-left transition-all duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#213D48] ${
                       isOutOfStock
                         ? 'opacity-50 bg-slate-50 border-slate-200 cursor-not-allowed'
+                        : isStockoutRisk
+                        ? 'bg-white hover:bg-[#FDF6F4] border-[#D9826C]/80 hover:border-[#BA4931] cursor-pointer shadow-sm hover:shadow'
                         : 'bg-white hover:bg-[#F3F8FA] border-[#B8D4DE] hover:border-[#213D48] cursor-pointer shadow-sm hover:shadow'
                     }`}
                   >
@@ -288,6 +291,11 @@ export const CounterPOS = ({
                           {p.barcode}
                         </span>
                         
+                        {isStockoutRisk && (
+                          <span className="text-[9px] font-bold text-[#BA4931] bg-[#FCEEEA] border border-[#D9826C]/50 px-2 py-0.2 rounded-full flex items-center gap-1">
+                            <AlertTriangle className="w-2.5 h-2.5" /> Low Stock
+                          </span>
+                        )}
                         {isNearExpiry && (
                           <span className="text-[9px] font-bold text-[#B36841] bg-[#FBF0EA] border border-[#D99B78]/50 px-2 py-0.2 rounded-full">
                             ⚡ {p.daysToExpiry}d left
@@ -298,12 +306,7 @@ export const CounterPOS = ({
                             Overstock
                           </span>
                         )}
-                        {isStockoutRisk && (
-                          <span className="text-[9px] font-bold text-[#BA4931] bg-[#FCEEEA] border border-[#D9826C]/50 px-2 py-0.2 rounded-full">
-                            Low Stock
-                          </span>
-                        )}
-                        {p.status === 'healthy' && (
+                        {!isStockoutRisk && !isNearExpiry && !isOverstock && p.status === 'healthy' && (
                           <span className="text-[9px] font-bold text-emerald-800 bg-[#E2F1EE] border border-emerald-300 px-2 py-0.2 rounded-full">
                             Healthy
                           </span>
@@ -323,7 +326,12 @@ export const CounterPOS = ({
                         <div className="text-sm font-black text-[#162B33]">
                           ₹{p.unit_price}
                         </div>
-                        {(isNearExpiry || isOverstock) && (
+                        {isStockoutRisk ? (
+                          <div className="text-[10px] text-[#BA4931] font-bold flex items-center gap-0.5">
+                            <AlertTriangle className="w-2.5 h-2.5" />
+                            <span>Below Threshold ({p.quantity}/{threshold})</span>
+                          </div>
+                        ) : (isNearExpiry || isOverstock) && (
                           <div className="text-[10px] text-amber-800 font-bold flex items-center gap-0.5">
                             <Tag className="w-2.5 h-2.5" />
                             <span>{p.recommendedDiscount}% Promo Available</span>
@@ -332,7 +340,7 @@ export const CounterPOS = ({
                       </div>
 
                       <div className="text-right">
-                        <span className={`text-[11px] font-bold ${isOutOfStock ? 'text-red-700' : 'text-[#507382]'}`}>
+                        <span className={`text-[11px] font-bold ${isOutOfStock ? 'text-red-700' : isStockoutRisk ? 'text-[#BA4931]' : 'text-[#507382]'}`}>
                           {isOutOfStock ? '0 Stock' : `${p.quantity} in stock`}
                         </span>
                         <div className="text-[9px] text-[#507382]">

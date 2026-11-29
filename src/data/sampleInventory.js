@@ -25,6 +25,7 @@ export function getKiranaBakeryPreset() {
       name: 'Artisan Whole Wheat Bread 400g',
       category: 'Dairy & Bakery',
       quantity: 24,
+      reorderLevel: 8,
       unitPrice: 50.00,
       dailySalesVelocity: 6.0,
       expiryDate: getRelativeDateStr(2)
@@ -36,6 +37,7 @@ export function getKiranaBakeryPreset() {
       name: 'Fresh Malai Paneer 200g',
       category: 'Dairy & Bakery',
       quantity: 18,
+      reorderLevel: 6,
       unitPrice: 95.00,
       dailySalesVelocity: 4.0,
       expiryDate: getRelativeDateStr(3)
@@ -47,6 +49,7 @@ export function getKiranaBakeryPreset() {
       name: 'Epigamia Greek Yogurt Blueberry 100g',
       category: 'Dairy & Bakery',
       quantity: 20,
+      reorderLevel: 5,
       unitPrice: 65.00,
       dailySalesVelocity: 3.0,
       expiryDate: getRelativeDateStr(4)
@@ -58,6 +61,7 @@ export function getKiranaBakeryPreset() {
       name: 'Artisan Choco Lava Cupcakes (Pack of 2)',
       category: 'Dairy & Bakery',
       quantity: 16,
+      reorderLevel: 5,
       unitPrice: 120.00,
       dailySalesVelocity: 5.0,
       expiryDate: getRelativeDateStr(1)
@@ -69,6 +73,7 @@ export function getKiranaBakeryPreset() {
       name: 'Borges Extra Virgin Olive Oil 500ml',
       category: 'Grocery',
       quantity: 36,
+      reorderLevel: 4,
       unitPrice: 680.00,
       dailySalesVelocity: 0.5, // 72 days cover
       expiryDate: getRelativeDateStr(365)
@@ -80,6 +85,7 @@ export function getKiranaBakeryPreset() {
       name: 'Cadbury Celebrations Premium Festive Box',
       category: 'Snacks & Beverages',
       quantity: 28,
+      reorderLevel: 4,
       unitPrice: 350.00,
       dailySalesVelocity: 0.4, // 70 days cover
       expiryDate: getRelativeDateStr(180)
@@ -91,6 +97,7 @@ export function getKiranaBakeryPreset() {
       name: 'Organic India Tulsi Green Tea Tin 100g',
       category: 'Snacks & Beverages',
       quantity: 32,
+      reorderLevel: 5,
       unitPrice: 275.00,
       dailySalesVelocity: 0.6, // 53 days cover
       expiryDate: getRelativeDateStr(300)
@@ -102,6 +109,7 @@ export function getKiranaBakeryPreset() {
       name: 'Amul Gold Full Cream Milk 1L Tetra',
       category: 'Dairy & Bakery',
       quantity: 12, // 12 / 8.0 = 1.5 days of stock
+      reorderLevel: 10,
       unitPrice: 72.00,
       dailySalesVelocity: 8.0,
       expiryDate: getRelativeDateStr(90)
@@ -113,6 +121,7 @@ export function getKiranaBakeryPreset() {
       name: 'Farm Fresh White Eggs (6-pack Tray)',
       category: 'Dairy & Bakery',
       quantity: 15, // 15 / 6.0 = 2.5 days of stock
+      reorderLevel: 10,
       unitPrice: 55.00,
       dailySalesVelocity: 6.0,
       expiryDate: getRelativeDateStr(20)
@@ -124,6 +133,7 @@ export function getKiranaBakeryPreset() {
       name: 'Aashirvaad Shudh Chakki Atta 10kg',
       category: 'Grocery',
       quantity: 40, // 40 / 4.0 = 10 days cover
+      reorderLevel: 6,
       unitPrice: 475.00,
       dailySalesVelocity: 4.0,
       expiryDate: getRelativeDateStr(150)
@@ -135,6 +145,7 @@ export function getKiranaBakeryPreset() {
       name: 'Tata Salt Vacuum Evaporated 1kg',
       category: 'Grocery',
       quantity: 50, // 50 / 5.0 = 10 days cover
+      reorderLevel: 10,
       unitPrice: 28.00,
       dailySalesVelocity: 5.0,
       expiryDate: getRelativeDateStr(360)
@@ -146,6 +157,7 @@ export function getKiranaBakeryPreset() {
       name: 'Maggi 2-Minute Masala Noodles Pack of 12',
       category: 'Snacks & Beverages',
       quantity: 36, // 36 / 4.0 = 9 days cover
+      reorderLevel: 12,
       unitPrice: 168.00,
       dailySalesVelocity: 4.0,
       expiryDate: getRelativeDateStr(180)
@@ -157,6 +169,7 @@ export function getKiranaBakeryPreset() {
       name: 'Fortune Soya Health Refined Oil 1L',
       category: 'Grocery',
       quantity: 35, // 35 / 2.5 = 14 days cover
+      reorderLevel: 8,
       unitPrice: 135.00,
       dailySalesVelocity: 2.5,
       expiryDate: getRelativeDateStr(210)
@@ -168,6 +181,7 @@ export function getKiranaBakeryPreset() {
       name: 'Surf Excel Easy Wash Detergent Powder 1kg',
       category: 'Household',
       quantity: 28, // 28 / 2.0 = 14 days cover
+      reorderLevel: 6,
       unitPrice: 140.00,
       dailySalesVelocity: 2.0,
       expiryDate: getRelativeDateStr(400)
@@ -179,6 +193,7 @@ export function getKiranaBakeryPreset() {
       name: 'Dettol Original Bathing Soap 75g (Buy 3)',
       category: 'Personal Care',
       quantity: 32, // 32 / 2.5 = 12.8 days cover
+      reorderLevel: 10,
       unitPrice: 150.00,
       dailySalesVelocity: 2.5,
       expiryDate: getRelativeDateStr(270)

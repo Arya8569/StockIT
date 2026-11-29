@@ -49,12 +49,33 @@ export function classifyInventoryItem(item, referenceDate = new Date()) {
   const unitPrice = Math.max(0, Number(item.unitPrice ?? item.unit_price ?? item.sellingPrice ?? 0));
   const velocity = Math.max(0, Number(item.dailySalesVelocity ?? item.daily_sales_velocity ?? item.salesVelocityPerDay ?? 1));
   const expiryDate = item.expiryDate ?? item.expiry_date;
+  const threshold = Number(item.reorderLevel ?? item.reorder_level ?? item.threshold ?? 5);
 
   const daysToExpiry = calculateDaysToExpiry(expiryDate, referenceDate);
   const daysOfStockRemaining = parseFloat((quantity / Math.max(velocity, 0.1)).toFixed(1));
   const valueAtRisk = Math.round(quantity * unitPrice);
 
-  // 1. NEAR_EXPIRY: Expiring in 5 days or fewer
+  // 1. CRITICAL STOCKOUT / LOW STOCK ALERT (Highest Priority when stock is below threshold):
+  // When quantity drops at or below product threshold (or 0), merchant must reorder immediately
+  const isBelowThreshold = quantity <= threshold || quantity === 0;
+
+  if (isBelowThreshold) {
+    return {
+      status: TRIAGE_TYPES.STOCKOUT_RISK,
+      code: 'stockout',
+      label: 'Low Stock',
+      daysToExpiry,
+      daysOfStockRemaining,
+      reorderLevel: threshold,
+      recommendedDiscount: 0,
+      valueAtRisk: 0,
+      triageReason: quantity === 0
+        ? 'Out of stock (0 units remaining) — reorder immediately'
+        : `Critical stockout risk: Low stock alert (${quantity} units remaining, at or below threshold of ${threshold}) — reorder immediately`
+    };
+  }
+
+  // 2. NEAR_EXPIRY: Expiring in 5 days or fewer (with stock above threshold)
   if (daysToExpiry <= 5 && daysToExpiry >= 0) {
     const recommendedDiscount = daysToExpiry <= 2 ? 40 : 25;
     return {
@@ -63,13 +84,14 @@ export function classifyInventoryItem(item, referenceDate = new Date()) {
       label: 'Near-Expiry',
       daysToExpiry,
       daysOfStockRemaining,
+      reorderLevel: threshold,
       recommendedDiscount,
       valueAtRisk,
       triageReason: `Expires in ${daysToExpiry} day(s) — clear immediately to recover ₹${valueAtRisk.toLocaleString('en-IN')}`
     };
   }
 
-  // 2. STOCKOUT_RISK: Fast-moving item with <= 3 days of stock remaining
+  // 3. FAST-MOVING STOCKOUT RISK: Stock above threshold but high velocity leaves <= 3 days of cover
   if (daysOfStockRemaining <= 3 && velocity >= 3) {
     return {
       status: TRIAGE_TYPES.STOCKOUT_RISK,
@@ -77,6 +99,7 @@ export function classifyInventoryItem(item, referenceDate = new Date()) {
       label: 'Stockout Risk',
       daysToExpiry,
       daysOfStockRemaining,
+      reorderLevel: threshold,
       recommendedDiscount: 0,
       valueAtRisk: 0,
       triageReason: `Critical stockout risk (${daysOfStockRemaining} days cover at ${velocity}/day) — reorder immediately`
@@ -91,6 +114,7 @@ export function classifyInventoryItem(item, referenceDate = new Date()) {
       label: 'Dead / Overstock',
       daysToExpiry,
       daysOfStockRemaining,
+      reorderLevel: threshold,
       recommendedDiscount: 20,
       valueAtRisk,
       triageReason: `Dead capital (${daysOfStockRemaining} days cover) — apply 20% discount or bundle promo to release ₹${valueAtRisk.toLocaleString('en-IN')}`
@@ -104,6 +128,7 @@ export function classifyInventoryItem(item, referenceDate = new Date()) {
     label: 'Healthy Stock',
     daysToExpiry,
     daysOfStockRemaining,
+    reorderLevel: threshold,
     recommendedDiscount: 0,
     valueAtRisk: 0,
     triageReason: `Healthy stock turnover (${daysOfStockRemaining} days of supply remaining)`
@@ -156,6 +181,7 @@ export function parseAndValidateCSV(csvText) {
     const rawPrice = getVal(['unitprice', 'price', 'mrp', 'sellingprice']);
     const rawVelocity = getVal(['dailysalesvelocity', 'salesvelocity', 'velocity']);
     const rawExpiry = getVal(['expirydate', 'expiry', 'expdate']);
+    const rawThreshold = getVal(['reorderlevel', 'reorder_level', 'threshold', 'minstock']);
 
     // Name validation
     if (!name) {
@@ -182,6 +208,9 @@ export function parseAndValidateCSV(csvText) {
       : 1.0;
 
     const expiryDate = rawExpiry || new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    const reorderLevel = !isNaN(parseInt(rawThreshold, 10)) && parseInt(rawThreshold, 10) > 0
+      ? parseInt(rawThreshold, 10)
+      : 5;
 
     items.push({
       barcode,
@@ -191,6 +220,8 @@ export function parseAndValidateCSV(csvText) {
       unitPrice,
       dailySalesVelocity: velocity,
       expiryDate,
+      reorderLevel,
+      reorder_level: reorderLevel,
       unit_price: unitPrice,
       daily_sales_velocity: velocity,
       expiry_date: expiryDate

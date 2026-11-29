@@ -96,6 +96,24 @@ describe('Stock Triage Engine - Unit & Integration Tests', () => {
       expect(result.daysOfStockRemaining).toBeLessThanOrEqual(3);
       expect(result.triageReason).toContain('Critical stockout risk');
     });
+
+    it('immediately moves to stockout alert with low stock label when stock drops below threshold, even if expiring soon', () => {
+      const lowStockNearExpiry = {
+        name: 'Epigamia Greek Yogurt Blueberry 100g',
+        quantity: 2,
+        reorderLevel: 5,
+        unitPrice: 65,
+        dailySalesVelocity: 4.8,
+        expiryDate: '2026-12-03' // 4 days left
+      };
+
+      const result = classifyInventoryItem(lowStockNearExpiry, mockRefDate);
+      expect(result.status).toBe(TRIAGE_TYPES.STOCKOUT_RISK);
+      expect(result.code).toBe('stockout');
+      expect(result.label).toBe('Low Stock');
+      expect(result.recommendedDiscount).toBe(0);
+      expect(result.triageReason).toContain('Low stock alert');
+    });
   });
 
   describe('Healthy Stock Turnover', () => {
