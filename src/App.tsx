@@ -170,7 +170,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#DCEEF3] text-[#162B33]">
+    <div className="flex flex-col md:flex-row min-h-screen bg-[#DCEEF3] text-[#162B33]">
       {/* First-Time User Onboarding Screen */}
       {showOnboarding && (
         <OnboardingModal
@@ -179,7 +179,7 @@ export function App() {
         />
       )}
 
-      {/* 1. Left Navigation Sidebar */}
+      {/* 1. Left Navigation Sidebar (Responsive Mobile Header + Desktop Sidebar) */}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -190,10 +190,10 @@ export function App() {
       />
 
       {/* 2. Main Content Canvas */}
-      <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto overflow-y-auto w-full">
+      <main className="flex-1 p-3 sm:p-5 md:p-6 lg:p-8 max-w-7xl mx-auto overflow-y-auto w-full pb-24 md:pb-8">
         {/* Toast Notification */}
         {notification && (
-          <div className="fixed bottom-5 right-5 z-50 bg-[#213D48] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-white/20 animate-bounce max-w-md">
+          <div className="fixed bottom-20 sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 bg-[#213D48] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-white/20 animate-bounce sm:max-w-md">
             {notification}
           </div>
         )}

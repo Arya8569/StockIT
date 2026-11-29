@@ -295,6 +295,56 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
       </aside>
+
+      {/* 3. Mobile Bottom Navigation Bar (< md screens) */}
+      <nav 
+        aria-label="Mobile Quick Navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#213D48]/95 backdrop-blur-md border-t border-white/10 px-2 py-1.5 flex items-center justify-around shadow-2xl select-none"
+      >
+        <button
+          onClick={() => handleSelectTab('dashboard')}
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+            activeTab === 'dashboard' ? 'text-[#DCEEF3] font-bold scale-105' : 'text-white/60 hover:text-white'
+          }`}
+          aria-label="Dashboard Tab"
+        >
+          <LayoutDashboard className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px] tracking-tight">Dashboard</span>
+        </button>
+
+        <button
+          onClick={() => handleSelectTab('pos')}
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+            activeTab === 'pos' ? 'text-[#DCEEF3] font-bold scale-105' : 'text-white/60 hover:text-white'
+          }`}
+          aria-label="Billing Counter Tab"
+        >
+          <ShoppingCart className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px] tracking-tight">Billing</span>
+        </button>
+
+        <button
+          onClick={() => handleSelectTab('inventory')}
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+            activeTab === 'inventory' ? 'text-[#DCEEF3] font-bold scale-105' : 'text-white/60 hover:text-white'
+          }`}
+          aria-label="Inventory Tab"
+        >
+          <Boxes className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px] tracking-tight">Inventory</span>
+        </button>
+
+        <button
+          onClick={() => handleSelectTab('promo')}
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+            activeTab === 'promo' ? 'text-[#DCEEF3] font-bold scale-105' : 'text-white/60 hover:text-white'
+          }`}
+          aria-label="Promo Studio Tab"
+        >
+          <Megaphone className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px] tracking-tight">Promo</span>
+        </button>
+      </nav>
     </>
   );
 };

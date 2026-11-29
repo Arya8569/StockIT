@@ -46,10 +46,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         </p>
       </div>
 
-      <div className="flex items-center gap-2.5 flex-wrap">
+      <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
         {/* Global Search Bar (hidden on Billing Counter to prevent duplicate search bars) */}
         {activeTab !== 'pos' && (
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <label htmlFor="search-input" className="sr-only">Search item, barcode, or category</label>
             <Search className="w-4 h-4 text-[#507382] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -58,7 +58,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               placeholder={activeTab === 'promo' ? "Search product for promo..." : "Search product, barcode, or category..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-56 sm:w-72 pl-9 pr-4 py-2 text-xs bg-white text-[#162B33] rounded-full border border-[#B8D4DE] focus:outline-none focus:ring-2 focus:ring-[#213D48]/30 shadow-sm transition-all"
+              className="w-full sm:w-72 pl-9 pr-4 py-2 text-xs bg-white text-[#162B33] rounded-full border border-[#B8D4DE] focus:outline-none focus:ring-2 focus:ring-[#213D48]/30 shadow-sm transition-all"
             />
             {searchQuery && (
               <button

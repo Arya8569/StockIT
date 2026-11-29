@@ -552,7 +552,7 @@ export const CounterPOS = ({
 
       {/* Mobile Floating Cart Summary */}
       {cart.length > 0 && (
-        <div className="lg:hidden fixed bottom-4 left-4 right-4 z-30 animate-fade-in">
+        <div className="lg:hidden fixed bottom-16 sm:bottom-20 md:bottom-4 left-4 right-4 z-30 animate-fade-in">
           <button
             onClick={() => {
               const el = document.getElementById('billing-cart-panel');
